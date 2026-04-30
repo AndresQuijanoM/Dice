@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dice Fortune</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <div id="header">
+      <h1>Dice Fortune</h1>
+      <div class="controls">
+        <button id="sound-toggle" class="btn-icon" title="Música">🎵</button>
+        <button id="best-score-btn" class="btn-icon" title="Mejor puntuación">🏆</button>
+      </div>
+    </div>
+
+    <div id="score-display">
+      <div class="score-box current">
+        <span class="label">Puntos</span>
+        <span id="points">2,000,000</span>
+        <div id="streak-display">🔥 Racha: 0</div>
+      </div>
+      <div class="score-box best">
+        <span class="label">Mejor</span>
+        <span id="best-score">0</span>
+        <div id="multiplier-display">x1</div>
+      </div>
+    </div>
+
+    <div id="jackpot-display"></div>
+
+    <div id="timer-bar">
+      <div id="timer-fill"></div>
+    </div>
+
+    <div id="dice-area">
+      <div class="dice" id="dice1">
+        <div class="dot center"></div>
+        <div class="dot top-left"></div>
+        <div class="dot top-right"></div>
+        <div class="dot bottom-left"></div>
+        <div class="dot bottom-right"></div>
+      </div>
+      <div class="dice" id="dice2">
+        <div class="dot center"></div>
+        <div class="dot top-left"></div>
+        <div class="dot top-right"></div>
+        <div class="dot bottom-left"></div>
+        <div class="dot bottom-right"></div>
+      </div>
+      <div id="result-display"></div>
+    </div>
+
+    <div id="history">
+      <span class="label">Historial:</span>
+      <div id="history-dots">
+        <span class="history-item" id="hist-1">-</span>
+        <span class="history-item" id="hist-2">-</span>
+        <span class="history-item" id="hist-3">-</span>
+      </div>
+    </div>
+
+    <div id="betting-area">
+      <div class="bet-option" data-type="par">
+        <span class="bet-name">Par</span>
+        <span class="bet-desc">Suma par</span>
+        <div class="bet-buttons">
+          <button class="bet-btn" data-amount="10000">10K</button>
+          <button class="bet-btn" data-amount="50000">50K</button>
+          <button class="bet-btn" data-amount="100000">100K</button>
+          <button class="bet-btn" data-amount="500000">500K</button>
+        </div>
+      </div>
+      <div class="bet-option" data-type="impar">
+        <span class="bet-name">Impar</span>
+        <span class="bet-desc">Suma impar</span>
+        <div class="bet-buttons">
+          <button class="bet-btn" data-amount="10000">10K</button>
+          <button class="bet-btn" data-amount="50000">50K</button>
+          <button class="bet-btn" data-amount="100000">100K</button>
+          <button class="bet-btn" data-amount="500000">500K</button>
+        </div>
+      </div>
+      <div class="bet-option" data-type="pequeno">
+        <span class="bet-name">Pequeño</span>
+        <span class="bet-desc">1-6</span>
+        <div class="bet-buttons">
+          <button class="bet-btn" data-amount="10000">10K</button>
+          <button class="bet-btn" data-amount="50000">50K</button>
+          <button class="bet-btn" data-amount="100000">100K</button>
+          <button class="bet-btn" data-amount="500000">500K</button>
+        </div>
+      </div>
+      <div class="bet-option" data-type="grande">
+        <span class="bet-name">Grande</span>
+        <span class="bet-desc">7-12</span>
+        <div class="bet-buttons">
+          <button class="bet-btn" data-amount="10000">10K</button>
+          <button class="bet-btn" data-amount="50000">50K</button>
+          <button class="bet-btn" data-amount="100000">100K</button>
+          <button class="bet-btn" data-amount="500000">500K</button>
+        </div>
+      </div>
+      <div class="bet-all-container">
+        <button class="bet-all" data-type="par">TODO Par</button>
+        <button class="bet-all" data-type="impar">TODO Impar</button>
+        <button class="bet-all" data-type="pequeno">TODO Pequeño</button>
+        <button class="bet-all" data-type="grande">TODO Grande</button>
+      </div>
+    </div>
+
+    <div id="active-bets">
+      <span class="label">Apuestas activas:</span>
+      <span id="total-bet">Total: 0</span>
+      <div id="bets-list"></div>
+    </div>
+  </div>
+
+  <!-- Instructions Modal -->
+  <div id="instructions-modal" class="modal">
+    <div class="modal-content">
+      <h2>Cómo Jugar</h2>
+      <div class="instructions">
+        <p>Tienes <strong>2,000,000 puntos</strong> para comenzar.</p>
+        <p>Dos dados se lanzan cada <strong>10 segundos</strong>.</p>
+        <p>Apuesta a uno de cuatro resultados:</p>
+        <ul>
+          <li><strong>Par</strong> - La suma de los dados es par</li>
+          <li><strong>Impar</strong> - La suma de los dados es impar</li>
+          <li><strong>Pequeño</strong> - La suma está entre 1 y 6</li>
+          <li><strong>Grande</strong> - La suma está entre 7 y 12</li>
+        </ul>
+        <p>¡Ganas el <strong>doble</strong> de tu apuesta si aciertas!</p>
+        <p class="win-goal">Alcanza <strong>100,000,000 puntos</strong> para ganar.</p>
+        <p class="lose-condition">Si llegas a <strong>0 puntos</strong>, pierdes.</p>
+      </div>
+      <button id="start-btn" class="btn-primary">Comenzar</button>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameover-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="gameover-title">Perdiste la casa</h2>
+      <p id="gameover-message"></p>
+      <p>Puntuación final: <strong id="final-score">0</strong></p>
+      <button id="restart-btn" class="btn-primary">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <!-- Best Score Modal -->
+  <div id="bestscore-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Mejor Puntuación</h2>
+      <p id="bestscore-value">0</p>
+      <button id="close-bestscore" class="btn-primary">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="result-popup"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
